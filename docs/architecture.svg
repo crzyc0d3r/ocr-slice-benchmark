@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="816" height="814" viewBox="0 0 816 814" role="img" aria-labelledby="title description">
+  <title id="title">OCR Slice Benchmark · Architecture and data flow</title>
+  <desc id="description">Local dataset and native gold tests → Schema validation. Saved parser predictions → Schema validation. Schema validation → Native unit-test scorer. Native unit-test scorer → Tag selection and verdicts. Tag selection and verdicts → Native family summaries. Tag selection and verdicts → Selected-page coverage. Native family summaries → Headline. Selected-page coverage → Headline. Headline → JSON and escaped HTML report. Tag selection and verdicts → JSON and escaped HTML report.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-bars" class="glyph"><path d="M7 5v36h36M15 32v-9m11 9V9m11 23V17" stroke-width="4"/></g>
+    <g id="i-filter" class="glyph"><path d="M4 7h40L29 25v13l-10 5V25ZM12 16h24"/></g>
+    <g id="i-grid" class="glyph"><rect x="5" y="5" width="38" height="38" rx="5"/><path d="M5 17h38M5 30h38M18 5v38m13-38v38"/></g>
+    <g id="i-rank" class="glyph"><path d="M6 9h36M6 24h26M6 39h15" stroke-width="6"/></g>
+    <g id="i-scale" class="glyph"><path d="M24 5v36m-10 1h20M6 12h36M10 12 2 29q8 10 16 0Zm28 0-8 17q8 10 16 0ZM2 29h16m12 0h16"/></g>
+    <g id="i-shield" class="glyph"><path d="M24 3 6 10v10q0 15 18 25 18-10 18-25V10zM15 23l6 6 12-13"/></g>
+    <g id="i-stack" class="glyph"><path d="M3 14 24 4l21 10-21 10ZM3 24l21 10 21-10M3 34l21 10 21-10"/></g>
+  </defs>
+  <rect x="1" y="1" width="814" height="812" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M354.47,76.34 C370.11,87.79 387.41,100.46 403.43,112.19" class="edge-bg"/><path d="M354.47,76.34 C370.11,87.79 387.41,100.46 403.43,112.19" class="edge"/><polygon class="arrow" points="405.46,109.22 411.64,118.21 401.2,115.04"/></g>
+    <g class="gray"><path d="M572.8,72.26 C555.6,84.78 535.82,99.18 517.7,112.37" class="edge-bg"/><path d="M572.8,72.26 C555.6,84.78 535.82,99.18 517.7,112.37" class="edge"/><polygon class="arrow" points="520,115.15 509.55,118.3 515.76,109.32"/></g>
+    <g class="gray"><path d="M460.5,189.3 C460.5,198.85 460.5,209.45 460.5,219.67" class="edge-bg"/><path d="M460.5,189.3 C460.5,198.85 460.5,209.45 460.5,219.67" class="edge"/><polygon class="arrow" points="464.11,219.48 460.5,229.78 456.9,219.48"/></g>
+    <g class="gray"><path d="M460.5,302.3 C460.5,311.85 460.5,322.45 460.5,332.67" class="edge-bg"/><path d="M460.5,302.3 C460.5,311.85 460.5,322.45 460.5,332.67" class="edge"/><polygon class="arrow" points="464.11,332.48 460.5,342.78 456.9,332.48"/></g>
+    <g class="gray"><path d="M365.56,415.45 C330.31,427.87 290.07,442.05 253.72,454.86" class="edge-bg"/><path d="M365.56,415.45 C330.31,427.87 290.07,442.05 253.72,454.86" class="edge"/><polygon class="arrow" points="255.14,458.18 244.23,458.2 252.74,451.38"/></g>
+    <g class="gray"><path d="M460.5,415.3 C460.5,424.85 460.5,435.44 460.5,445.66" class="edge-bg"/><path d="M460.5,415.3 C460.5,424.85 460.5,435.44 460.5,445.66" class="edge"/><polygon class="arrow" points="464.11,445.48 460.5,455.78 456.9,445.48"/></g>
+    <g class="gray"><path d="M240.44,528.44 C281.54,542.93 329.43,559.8 370.02,574.11" class="edge-bg"/><path d="M240.44,528.44 C281.54,542.93 329.43,559.8 370.02,574.11" class="edge"/><polygon class="arrow" points="370.98,570.62 379.5,577.44 368.58,577.42"/></g>
+    <g class="gray"><path d="M460.5,528.29 C460.5,537.84 460.5,548.44 460.5,558.66" class="edge-bg"/><path d="M460.5,528.29 C460.5,537.84 460.5,548.44 460.5,558.66" class="edge"/><polygon class="arrow" points="464.11,558.47 460.5,568.77 456.9,558.47"/></g>
+    <g class="gray"><path d="M486.82,641.25 C495.09,651.7 504.39,663.45 513.31,674.72" class="edge-bg"/><path d="M486.82,641.25 C495.09,651.7 504.39,663.45 513.31,674.72" class="edge"/><polygon class="arrow" points="516.04,672.36 519.6,682.68 510.38,676.84"/></g>
+    <g class="gray"><path d="M567.07,415.31 C586.72,426.37 604.72,440.93 616.5,459.99 657.76,526.76 617.61,618.24 584.65,673.83" class="edge-bg"/><path d="M567.07,415.31 C586.72,426.37 604.72,440.93 616.5,459.99 657.76,526.76 617.61,618.24 584.65,673.83" class="edge"/><polygon class="arrow" points="587.83,675.54 579.39,682.45 581.68,671.78"/></g>
+    <g class="ink"><rect class="node" x="160.5" y="0" width="286" height="76" rx="14"/><circle class="well" cx="191.5" cy="38" r="20"/><use xlink:href="#i-grid" transform="translate(178.3,24.8) scale(.55)"/><text x="324.5" y="32.5" class="main">Local dataset and native</text><text x="324.5" y="55.5" class="main">gold tests</text></g>
+    <g class="violet"><rect class="node" x="343" y="121" width="235" height="68" rx="14"/><circle class="well" cx="374" cy="155" r="20"/><use xlink:href="#i-shield" transform="translate(360.8,141.8) scale(.55)"/><text x="481.5" y="161" class="main">Schema validation</text></g>
+    <g class="ink"><rect class="node" x="473.5" y="4" width="290" height="68" rx="14"/><circle class="well" cx="504.5" cy="38" r="20"/><use xlink:href="#i-filter" transform="translate(491.3,24.8) scale(.55)"/><text x="639.5" y="44" class="main">Saved parser predictions</text></g>
+    <g class="green"><rect class="node" x="325.5" y="234" width="270" height="68" rx="14"/><circle class="well" cx="356.5" cy="268" r="20"/><use xlink:href="#i-scale" transform="translate(343.3,254.8) scale(.55)"/><text x="481.5" y="274" class="main">Native unit-test scorer</text></g>
+    <g class="green"><rect class="node" x="310" y="346.99" width="301" height="68" rx="14"/><circle class="well" cx="341" cy="380.99" r="20"/><use xlink:href="#i-rank" transform="translate(327.8,367.79) scale(.55)"/><text x="481.5" y="386.99" class="main">Tag selection and verdicts</text></g>
+    <g class="green"><rect class="node" x="0" y="459.99" width="291" height="68" rx="14"/><circle class="well" cx="31" cy="493.99" r="20"/><use xlink:href="#i-bars" transform="translate(17.8,480.79) scale(.55)"/><text x="166.5" y="499.99" class="main">Native family summaries</text></g>
+    <g class="green"><rect class="node" x="318" y="459.99" width="285" height="68" rx="14"/><circle class="well" cx="349" cy="493.99" r="20"/><use xlink:href="#i-rank" transform="translate(335.8,480.79) scale(.55)"/><text x="481.5" y="499.99" class="main">Selected-page coverage</text></g>
+    <g class="blue"><rect class="node" x="383.5" y="572.99" width="154" height="68" rx="14"/><circle class="well" cx="414.5" cy="606.99" r="20"/><use xlink:href="#i-stack" transform="translate(401.3,593.79) scale(.55)"/><text x="481.5" y="612.99" class="main">Headline</text></g>
+    <g class="ink"><rect class="node" x="404.5" y="685.99" width="294" height="76" rx="14"/><circle class="well" cx="435.5" cy="723.99" r="20"/><use xlink:href="#i-bars" transform="translate(422.3,710.79) scale(.55)"/><text x="572.5" y="718.49" class="main">JSON and escaped HTML</text><text x="572.5" y="741.49" class="main">report</text></g>
+  </g>
+</svg>
