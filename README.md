@@ -10,13 +10,13 @@ Use Python 3.12 or newer and Git. In PowerShell:
 
 ```powershell
 python -m venv .venv
-.venv\Scripts\python -m pip install -r requirements.txt
-.venv\Scripts\python -m ocr_slices --json reports/all.json --html reports/all.html
-.venv\Scripts\python -m ocr_slices --tag handwriting --json reports/handwriting.json --html reports/handwriting.html
-.venv\Scripts\python -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m ocr_slices --json reports/all.json --html reports/all.html
+.\.venv\Scripts\python.exe -m ocr_slices --tag handwriting --json reports/handwriting.json --html reports/handwriting.html
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-On macOS/Linux, substitute `.venv/bin/python` for `.venv\Scripts\python`. Open the generated HTML in a browser. It is self-contained and makes no network requests. Installing dependencies requires network access; grading afterward runs offline and needs no API keys or model weights.
+On macOS/Linux, substitute `.venv/bin/python` for `.\.venv\Scripts\python.exe`. Open the generated HTML in a browser. It is self-contained and makes no network requests. Installing dependencies requires network access; grading afterward runs offline and needs no API keys or model weights.
 
 The complete fixture passes 12/12 checks with headline 1.0. The table-focused fixture passes 6/12, with headline about 0.6806 because families receive equal weight. The incomplete fixture answers one of three pages, so its headline is 1/3 despite perfect results on its answered page.
 
@@ -39,7 +39,7 @@ Missing predictions, explicit parser errors and malformed page wrappers count as
 ## Supply your own predictions
 
 ```powershell
-.venv\Scripts\python -m ocr_slices --dataset my-dataset.json --predictions my-predictions.json --tag table --tag eng --json reports/tables.json --html reports/tables.html
+.\.venv\Scripts\python.exe -m ocr_slices --dataset my-dataset.json --predictions my-predictions.json --tag table --tag eng --json reports/tables.json --html reports/tables.html
 ```
 
 `examples/dataset.json` is the input template: `description` and a nonempty `pages` list, each containing `page_id`, `document` and `gold`. The `gold` object is the upstream native schema `{"tests": [...]}`. IDs must be unique across the dataset. Test arguments, settings, derivations and tags are validated by the native parser; refer to the pinned [schema implementation](https://github.com/datalab-to/omni_parse_bench/blob/c4e40e352cfb84ec896a01c2788b3a650dd847a3/omni_parse_bench/scorers/unit_tests/tests.py).
@@ -80,18 +80,6 @@ For live model inference, the original project's `opb systems`, `opb predict` an
 | `requirements.txt` | Pins scorer source revision and benchmark core version. |
 | `.gitignore` | Excludes caches, environment secrets, downloaded data and generated reports. |
 
-```mermaid
-flowchart LR
-    A[Local dataset and native gold tests] --> V[Schema validation]
-    B[Saved parser predictions] --> V
-    V --> S[Native unit-test scorer]
-    S --> T[Tag selection and verdicts]
-    T --> F[Native family summaries]
-    T --> C[Selected-page coverage]
-    F --> H[Headline]
-    C --> H
-    H --> J[JSON and escaped HTML report]
-    T --> J
-```
+![OCR Slice Benchmark · Architecture and data flow](docs/architecture.svg)
 
 The implementation pins Omni Parse Bench revision `c4e40e352cfb84ec896a01c2788b3a650dd847a3` and `omni-bench-core==0.10.1`. It imports their APIs rather than replacing the native matching, table or layout logic. The fixtures exercise the pipeline, not OCR quality, multilingual coverage, handwriting recognition, model speed or production reliability. A small slice needs representative documents before it can support a model choice.
